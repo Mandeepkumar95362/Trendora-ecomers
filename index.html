@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRENDORA — Modern Fashion & Lifestyle</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#0f172a',
+              gold: '#d97706',
+              goldLight: '#f59e0b',
+              cream: '#faf9f6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS File -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-brand-cream text-slate-900 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-brand-dark text-white text-xs py-2 px-4 text-center tracking-wide">
+    <span class="font-medium text-amber-400">FREE SHIPPING</span> on orders above ₹1,499 &nbsp;|&nbsp; Use code
+    <button onclick="copyCoupon('SAVE10')" class="underline font-semibold text-amber-300 hover:text-amber-200 cursor-pointer">SAVE10</button>
+    for 10% OFF or
+    <button onclick="copyCoupon('WELCOME200')" class="underline font-semibold text-amber-300 hover:text-amber-200 cursor-pointer">WELCOME200</button>
+    for ₹200 OFF
+  </div>
+
+  <!-- ==================== STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100 transition">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+
+        <!-- Logo -->
+        <a href="#top" class="flex items-center gap-2 shrink-0 group">
+          <div class="w-9 h-9 rounded-xl bg-brand-dark text-amber-400 flex items-center justify-center font-serif font-bold text-xl shadow-md group-hover:bg-amber-600 group-hover:text-white transition">
+            T
+          </div>
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-brand-dark">TRENDORA</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-700">
+          <button onclick="filterAndScroll('All')" class="hover:text-amber-600 transition cursor-pointer">Shop All</button>
+          <button onclick="filterAndScroll('Men')" class="hover:text-amber-600 transition cursor-pointer">Men</button>
+          <button onclick="filterAndScroll('Women')" class="hover:text-amber-600 transition cursor-pointer">Women</button>
+          <button onclick="filterAndScroll('Footwear')" class="hover:text-amber-600 transition cursor-pointer">Footwear</button>
+          <button onclick="filterAndScroll('Accessories')" class="hover:text-amber-600 transition cursor-pointer">Accessories</button>
+        </nav>
+
+        <!-- Desktop Search Bar -->
+        <div class="hidden lg:flex items-center flex-1 max-w-xs relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="desktop-search"
+            placeholder="Search shirts, dresses, watches..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-full focus:bg-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition"
+          />
+        </div>
+
+        <!-- Action Icons (Wishlist & Cart) -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            onclick="openWishlist()"
+            aria-label="Open Wishlist"
+            class="relative p-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-rose-600 transition cursor-pointer"
+          >
+            <i class="fa-regular fa-heart text-xl"></i>
+            <span id="wishlist-badge" class="absolute -top-0.5 -right-0.5 bg-rose-500 text-white text-[10px] font-bold min-w-[18px] h-[18px] rounded-full flex items-center justify-center px-1 hidden">0</span>
+          </button>
+
+          <button
+            onclick="openCart()"
+            aria-label="Open Shopping Cart"
+            class="relative flex items-center gap-2 bg-brand-dark hover:bg-amber-600 text-white px-3.5 sm:px-4 py-2 rounded-full text-sm font-medium transition shadow-sm cursor-pointer"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span class="hidden sm:inline">Cart</span>
+            <span id="cart-badge" class="bg-amber-400 text-brand-dark text-[11px] font-bold min-w-[20px] h-[20px] rounded-full flex items-center justify-center px-1">0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search Bar -->
+      <div class="lg:hidden pb-3">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <input
+            type="text"
+            id="mobile-search"
+            placeholder="Search fashion, footwear, accessories..."
+            class="w-full pl-10 pr-4 py-2 text-sm bg-slate-100 border border-transparent rounded-full focus:bg-white focus:border-amber-500 focus:outline-none focus:ring-2 focus:ring-amber-500/20 transition"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MOBILE MENU DRAWER ==================== -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden transition-opacity" onclick="closeMobileMenu()"></div>
+  <aside id="mobile-menu-drawer" class="fixed top-0 left-0 h-full w-72 bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between p-5 border-b border-slate-100">
+      <span class="font-serif text-xl font-bold tracking-wider text-brand-dark">TRENDORA</span>
+      <button onclick="closeMobileMenu()" class="p-2 rounded-full hover:bg-slate-100 text-slate-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <nav class="flex-1 p-5 space-y-2 text-base font-medium text-slate-700">
+      <button onclick="filterAndScroll('All'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between">
+        <span>Shop All</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </button>
+      <button onclick="filterAndScroll('Men'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between">
+        <span>Men's Wear</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </button>
+      <button onclick="filterAndScroll('Women'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between">
+        <span>Women's Collection</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </button>
+      <button onclick="filterAndScroll('Footwear'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between">
+        <span>Footwear & Sneakers</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </button>
+      <button onclick="filterAndScroll('Accessories'); closeMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl hover:bg-amber-50 hover:text-amber-700 transition flex items-center justify-between">
+        <span>Watches & Accessories</span> <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </button>
+    </nav>
+    <div class="p-5 bg-slate-50 border-t border-slate-100 text-xs text-slate-500">
+      <p class="font-semibold text-slate-700 mb-1">Need Help?</p>
+      <p>support@trendora.in</p>
+      <p>Mon–Sat, 9 AM – 8 PM IST</p>
+    </div>
+  </aside>
+
+  <!-- ==================== HERO WALLPAPER CAROUSEL ==================== -->
+  <section id="top" class="relative w-full h-[500px] sm:h-[580px] lg:h-[660px] overflow-hidden bg-slate-900">
+    <!-- Slide 1: New Season Collection -->
+    <div class="hero-slide active absolute inset-0 w-full h-full">
+      <img
+        src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x900/0f172a/f59e0b?text=TRENDORA+New+Season';"
+        alt="New Season Fashion Collection"
+        class="hero-bg w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-transparent"></div>
+      <div class="absolute inset-0 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col justify-center">
+        <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-4 backdrop-blur-sm">
+          <i class="fa-solid fa-sparkles"></i> New Season 2026
+        </span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight max-w-2xl">
+          Elevate Your <span class="text-amber-400 italic">Everyday</span> Style
+        </h1>
+        <p class="mt-4 text-slate-200 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+          Discover curated silhouettes, timeless tailoring, and modern street-luxury crafted for India's trendsetters.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button onclick="filterAndScroll('All')" class="px-7 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 cursor-pointer">
+            Shop New Arrivals <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+          <button onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})" class="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur-sm font-medium text-sm sm:text-base transition cursor-pointer">
+            Explore Collections
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2: Men's Urban & Formal Wear -->
+    <div class="hero-slide absolute inset-0 w-full h-full">
+      <img
+        src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x900/1e293b/f59e0b?text=Mens+Urban+Collection';"
+        alt="Men's Urban & Formal Wear"
+        class="hero-bg w-full h-full object-cover object-top"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/50 to-transparent"></div>
+      <div class="absolute inset-0 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col justify-center">
+        <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-semibold uppercase tracking-widest mb-4 backdrop-blur-sm">
+          Men's Editorial
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight max-w-2xl">
+          Urban Sharp & <span class="text-amber-400 italic">Effortless</span>
+        </h2>
+        <p class="mt-4 text-slate-200 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+          From crisp Oxford shirts and structured blazers to relaxed streetwear essentials — built for every occasion.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button onclick="filterAndScroll('Men')" class="px-7 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 cursor-pointer">
+            Shop Men's Collection <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Women's Luxury & Ethnic-Modern -->
+    <div class="hero-slide absolute inset-0 w-full h-full">
+      <img
+        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x900/3f1d38/fbbf24?text=Womens+Luxury+Collection';"
+        alt="Women's Luxury & Ethnic-Modern Collection"
+        class="hero-bg w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/45 to-transparent"></div>
+      <div class="absolute inset-0 max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 flex flex-col justify-center">
+        <span class="inline-flex items-center gap-2 w-fit px-3.5 py-1.5 rounded-full bg-rose-500/25 border border-rose-300/40 text-rose-200 text-xs font-semibold uppercase tracking-widest mb-4 backdrop-blur-sm">
+          Women's Signature
+        </span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight max-w-2xl">
+          Grace Meets <span class="text-amber-300 italic">Modern Luxury</span>
+        </h2>
+        <p class="mt-4 text-slate-200 text-sm sm:text-base lg:text-lg max-w-xl leading-relaxed">
+          Statement midi dresses, Indo-western fusion kurtas, and chic blazers designed to turn heads effortlessly.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button onclick="filterAndScroll('Women')" class="px-7 py-3.5 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm sm:text-base shadow-lg shadow-amber-500/25 transition transform hover:-translate-y-0.5 cursor-pointer">
+            Shop Women's Collection <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prev / Next Arrows -->
+    <button onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md text-white flex items-center justify-center transition cursor-pointer">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Slide Indicators -->
+    <div id="hero-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2.5">
+      <button onclick="goToSlide(0)" aria-label="Go to slide 1" class="hero-dot h-2.5 w-8 rounded-full bg-amber-400 transition-all cursor-pointer"></button>
+      <button onclick="goToSlide(1)" aria-label="Go to slide 2" class="hero-dot h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all cursor-pointer"></button>
+      <button onclick="goToSlide(2)" aria-label="Go to slide 3" class="hero-dot h-2.5 w-2.5 rounded-full bg-white/50 hover:bg-white transition-all cursor-pointer"></button>
+    </div>
+  </section>
+
+  <!-- ==================== TRUST STRIP ==================== -->
+  <section class="bg-white border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-truck-fast text-lg"></i></div>
+        <div>
+          <p class="font-semibold text-sm text-slate-900">Free Express Delivery</p>
+          <p class="text-xs text-slate-500">On all orders above ₹1,499</p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-rotate-left text-lg"></i></div>
+        <div>
+          <p class="font-semibold text-sm text-slate-900">14-Day Easy Returns</p>
+          <p class="text-xs text-slate-500">No-questions-asked exchange</p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-shield-halved text-lg"></i></div>
+        <div>
+          <p class="font-semibold text-sm text-slate-900">100% Authentic</p>
+          <p class="text-xs text-slate-500">Premium quality assured</p>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-lock text-lg"></i></div>
+        <div>
+          <p class="font-semibold text-sm text-slate-900">Secure Payments</p>
+          <p class="text-xs text-slate-500">UPI, Cards & Cash on Delivery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDITORIAL CATEGORY WALLPAPERS ==================== -->
+  <section id="categories-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-amber-600">Curated For You</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">Shop by Category</h2>
+      </div>
+      <button onclick="filterAndScroll('All')" class="text-sm font-semibold text-slate-700 hover:text-amber-600 inline-flex items-center gap-1.5 transition cursor-pointer">
+        View Full Catalog <i class="fa-solid fa-arrow-right text-xs"></i>
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Men's Card -->
+      <div onclick="filterAndScroll('Men')" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x800/1e293b/ffffff?text=Mens+Collection';" alt="Men's Collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Urban & Formal</p>
+          <h3 class="font-serif text-2xl font-bold mt-0.5">Men's Collection</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium mt-2 group-hover:translate-x-1 transition">Explore Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Women's Card -->
+      <div onclick="filterAndScroll('Women')" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x800/4c1d95/ffffff?text=Womens+Collection';" alt="Women's Collection" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Luxury & Ethnic-Modern</p>
+          <h3 class="font-serif text-2xl font-bold mt-0.5">Women's Collection</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium mt-2 group-hover:translate-x-1 transition">Explore Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Footwear Card -->
+      <div onclick="filterAndScroll('Footwear')" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x800/991b1b/ffffff?text=Footwear';" alt="Footwear & Sneakers" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Step In Style</p>
+          <h3 class="font-serif text-2xl font-bold mt-0.5">Footwear & Sneakers</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium mt-2 group-hover:translate-x-1 transition">Explore Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+
+      <!-- Accessories Card -->
+      <div onclick="filterAndScroll('Accessories')" class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md">
+        <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x800/78350f/ffffff?text=Accessories';" alt="Watches & Accessories" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+        <div class="absolute bottom-5 left-5 right-5 text-white">
+          <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Finishing Touches</p>
+          <h3 class="font-serif text-2xl font-bold mt-0.5">Watches & Accessories</h3>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium mt-2 group-hover:translate-x-1 transition">Explore Now <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCT CATALOG ==================== -->
+  <section id="catalog-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 pt-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-amber-600">Trending Now</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-dark mt-1">Featured Collection</h2>
+      </div>
+      <p id="product-count" class="text-sm text-slate-500 font-medium">Showing 16 products</p>
+    </div>
+
+    <!-- Filter Tabs & Sort Bar -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs mb-8">
+      <!-- Category Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <button data-cat="All" class="cat-tab active px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap bg-brand-dark text-white transition cursor-pointer">All</button>
+        <button data-cat="Men" class="cat-tab px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Men</button>
+        <button data-cat="Women" class="cat-tab px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Women</button>
+        <button data-cat="Footwear" class="cat-tab px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Footwear</button>
+        <button data-cat="Accessories" class="cat-tab px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">Accessories</button>
+      </div>
+
+      <!-- Sort Dropdown -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="sort-select" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Sort:</label>
+        <select id="sort-select" class="bg-slate-100 border border-slate-200 text-sm font-medium text-slate-800 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500/30 cursor-pointer">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-slate-200/80">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-800">No products found</h3>
+      <p class="text-sm text-slate-500 mt-1 mb-5">Try adjusting your search query or switching categories.</p>
+      <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-brand-dark text-white text-sm font-semibold hover:bg-amber-600 transition cursor-pointer">
+        Reset All Filters
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PROMO BANNER ==================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+    <div class="relative rounded-3xl overflow-hidden bg-brand-dark text-white p-8 sm:p-14 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-xl">
+      <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:20px_20px]"></div>
+      <div class="relative z-10 max-w-xl text-center lg:text-left">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Limited Time Offer</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Get Flat ₹200 Off Your First Order</h3>
+        <p class="text-slate-300 text-sm sm:text-base mt-3">Apply coupon code <strong class="text-amber-300">WELCOME200</strong> in your cart or <strong class="text-amber-300">SAVE10</strong> for an extra 10% discount.</p>
+      </div>
+      <div class="relative z-10 flex flex-wrap justify-center gap-3">
+        <button onclick="copyCoupon('WELCOME200')" class="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm transition cursor-pointer shadow-lg">
+          <i class="fa-regular fa-copy mr-2"></i>Copy WELCOME200
+        </button>
+        <button onclick="copyCoupon('SAVE10')" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm transition cursor-pointer">
+          <i class="fa-regular fa-copy mr-2"></i>Copy SAVE10
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-serif font-bold text-lg">T</div>
+          <span class="font-serif text-2xl font-bold tracking-wider text-white">TRENDORA</span>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed mb-5">
+          Contemporary Indian fashion destination bringing elevated essentials, editorial tailoring, and luxury accessories straight to your doorstep.
+        </p>
+        <div class="flex items-center gap-3">
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-500 hover:text-slate-950 flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Shop</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><button onclick="filterAndScroll('Men')" class="hover:text-amber-400 transition cursor-pointer">Men's Wear</button></li>
+          <li><button onclick="filterAndScroll('Women')" class="hover:text-amber-400 transition cursor-pointer">Women's Collection</button></li>
+          <li><button onclick="filterAndScroll('Footwear')" class="hover:text-amber-400 transition cursor-pointer">Footwear & Sneakers</button></li>
+          <li><button onclick="filterAndScroll('Accessories')" class="hover:text-amber-400 transition cursor-pointer">Watches & Accessories</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Customer Care</h4>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="#" class="hover:text-amber-400 transition">Track Your Order</a></li>
+          <li><a href="#" class="hover:text-amber-400 transition">Shipping & Delivery</a></li>
+          <li><a href="#" class="hover:text-amber-400 transition">Returns & Exchanges</a></li>
+          <li><a href="#" class="hover:text-amber-400 transition">FAQs & Support</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Newsletter</h4>
+        <p class="text-sm text-slate-400 mb-4">Subscribe for early access to drops and exclusive member-only discounts.</p>
+        <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+          <input
+            type="email"
+            id="newsletter-email"
+            required
+            placeholder="Your email address"
+            class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-amber-400"
+          />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition cursor-pointer shrink-0">
+            Join
+          </button>
+        </form>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-slate-500">
+      © 2026 TRENDORA Fashion Pvt. Ltd. All rights reserved. Prices inclusive of all taxes.
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeQuickView()" aria-label="Close modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-slate-100 text-slate-700 flex items-center justify-center shadow-md cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <div id="quickview-content" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WISHLIST DRAWER ==================== -->
+  <div id="wishlist-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden" onclick="closeWishlist()"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-heart text-rose-500"></i>
+        <h3 class="font-bold text-lg text-brand-dark">My Wishlist</h3>
+        <span id="wishlist-drawer-count" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeWishlist()" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+    <div id="wishlist-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- ==================== SHOPPING CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden" onclick="closeCart()"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-bag-shopping text-amber-600"></i>
+        <h3 class="font-bold text-lg text-brand-dark">Shopping Bag</h3>
+        <span id="cart-drawer-count" class="text-xs font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeCart()" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div id="shipping-progress-box" class="px-6 py-3 bg-amber-50 border-b border-amber-100 text-xs text-slate-700 hidden">
+      <p id="shipping-progress-text" class="font-medium mb-1.5"></p>
+      <div class="w-full bg-amber-200/70 rounded-full h-1.5 overflow-hidden">
+        <div id="shipping-progress-bar" class="bg-amber-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Cart Footer -->
+    <div id="cart-footer" class="border-t border-slate-200 bg-slate-50 p-6 space-y-4 hidden">
+      <!-- Coupon Code -->
+      <div>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="coupon-input"
+            placeholder="Promo code (e.g. SAVE10)"
+            class="flex-1 px-3.5 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30 uppercase"
+          />
+          <button onclick="applyCoupon()" class="px-4 py-2 rounded-xl bg-brand-dark text-white text-sm font-semibold hover:bg-amber-600 transition cursor-pointer">
+            Apply
+          </button>
+        </div>
+        <p id="coupon-feedback" class="text-xs mt-1.5 font-medium hidden"></p>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-slate-600">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">₹0</span>
+        </div>
+        <div id="cart-discount-row" class="flex justify-between text-emerald-600 font-medium hidden">
+          <span>Discount <span id="applied-coupon-label"></span></span>
+          <span id="cart-discount">-₹0</span>
+        </div>
+        <div class="flex justify-between text-slate-600">
+          <span>Shipping</span>
+          <span id="cart-shipping">₹99</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-brand-dark pt-2 border-t border-slate-200">
+          <span>Grand Total</span>
+          <span id="cart-total">₹0</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckout()" class="w-full py-3.5 rounded-full bg-brand-dark hover:bg-amber-600 text-white font-semibold text-sm shadow-md transition cursor-pointer">
+        Proceed to Checkout <i class="fa-solid fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl relative">
+      <div class="sticky top-0 bg-white z-10 flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <h3 class="font-serif text-2xl font-bold text-brand-dark">Checkout</h3>
+        <button onclick="closeCheckout()" class="p-2 rounded-full hover:bg-slate-100 text-slate-600 cursor-pointer"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Full Name *</label>
+            <input type="text" id="cust-name" required placeholder="Aarav Sharma" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Phone Number *</label>
+            <input type="tel" id="cust-phone" required pattern="[0-9]{10}" placeholder="9876543210" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email Address *</label>
+          <input type="email" id="cust-email" required placeholder="aarav@example.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Delivery Address *</label>
+          <textarea id="cust-address" required rows="2" placeholder="House No., Street, Landmark" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">City *</label>
+            <input type="text" id="cust-city" required placeholder="Agra" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pincode *</label>
+            <input type="text" id="cust-pincode" required pattern="[0-9]{6}" placeholder="282001" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/30" />
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-2">Payment Method *</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-amber-500 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition">
+              <input type="radio" name="payment" value="UPI / QR" checked class="accent-amber-600" />
+              <span class="text-sm font-medium"><i class="fa-solid fa-qrcode text-amber-600 mr-1.5"></i>UPI / QR</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-amber-500 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition">
+              <input type="radio" name="payment" value="Cash on Delivery" class="accent-amber-600" />
+              <span class="text-sm font-medium"><i class="fa-solid fa-money-bill-wave text-emerald-600 mr-1.5"></i>COD</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-amber-500 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-50 transition">
+              <input type="radio" name="payment" value="Credit / Debit Card" class="accent-amber-600" />
+              <span class="text-sm font-medium"><i class="fa-regular fa-credit-card text-blue-600 mr-1.5"></i>Card</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mini Summary -->
+        <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between border border-slate-200/70">
+          <div>
+            <p class="text-xs text-slate-500">Total Payable</p>
+            <p id="checkout-total" class="text-xl font-bold text-brand-dark">₹0</p>
+          </div>
+          <button type="submit" class="px-7 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition cursor-pointer">
+            Place Order <i class="fa-solid fa-check ml-1.5"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Order Confirmation View -->
+      <div id="order-confirmation" class="hidden p-8 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mb-4">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h4 class="font-serif text-3xl font-bold text-brand-dark">Order Confirmed!</h4>
+        <p class="text-slate-600 text-sm mt-2">Thank you for shopping with <span class="font-semibold">TRENDORA</span>. Your order has been placed successfully.</p>
+
+        <div class="mt-6 bg-slate-50 rounded-2xl p-5 text-left space-y-2 text-sm border border-slate-200">
+          <div class="flex justify-between"><span class="text-slate-500">Order ID</span><span id="confirm-order-id" class="font-bold text-brand-dark"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Customer</span><span id="confirm-name" class="font-medium"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Payment Method</span><span id="confirm-payment" class="font-medium"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Estimated Delivery</span><span id="confirm-delivery" class="font-semibold text-emerald-600"></span></div>
+          <div class="flex justify-between pt-2 border-t border-slate-200"><span class="font-semibold text-slate-700">Amount Paid / Due</span><span id="confirm-total" class="font-bold text-brand-dark"></span></div>
+        </div>
+
+        <button onclick="finishOrder()" class="mt-7 px-8 py-3 rounded-full bg-brand-dark hover:bg-amber-600 text-white font-semibold text-sm transition cursor-pointer">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script src="script.js"></script>
+</body>
+</html>
